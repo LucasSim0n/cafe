@@ -50,6 +50,5 @@ func buildHandlerString(method, path string) string {
 	if !strings.HasSuffix(patt, "/") {
 		patt += "/"
 	}
-	patt += "{$}"
 	return patt
 }

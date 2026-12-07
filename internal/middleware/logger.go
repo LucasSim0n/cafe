@@ -9,7 +9,6 @@ import (
 	"os"
 	"time"
 
-	"github.com/LucasSim0n/cafe/internal/httpx"
 	"github.com/LucasSim0n/cafe/internal/routing"
 )
 
@@ -24,7 +23,7 @@ var DefaultLogger = LoggerConfig{
 func Logger(cfg LoggerConfig) routing.Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
-			rw := httpx.NewResponseWriter(w)
+			rw := NewResponseWriter(w)
 
 			start := time.Now()
 

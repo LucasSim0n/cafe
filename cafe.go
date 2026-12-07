@@ -31,6 +31,14 @@ func Logger(cfg LoggerConfig) Middleware {
 	return middleware.Logger(cfg)
 }
 
+func DefaultLogger() Middleware {
+	return middleware.Logger(middleware.DefaultLogger)
+}
+
 func Recovery(cfg RecoveryConfig) Middleware {
 	return middleware.Recovery(cfg)
+}
+
+func DefaultRecovery(withStack bool) Middleware {
+	return middleware.Recovery(middleware.DefaultRecovery(withStack))
 }

@@ -8,7 +8,6 @@ import (
 	"os"
 	"runtime/debug"
 
-	"github.com/LucasSim0n/cafe/internal/httpx"
 	"github.com/LucasSim0n/cafe/internal/routing"
 )
 
@@ -27,7 +26,7 @@ func DefaultRecovery(withStack bool) RecoveryConfig {
 func Recovery(cfg RecoveryConfig) routing.Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
-			rw := httpx.NewResponseWriter(w)
+			rw := NewResponseWriter(w)
 
 			defer func() {
 				if rec := recover(); rec != nil {
