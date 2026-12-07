@@ -31,7 +31,7 @@ func Logger(cfg LoggerConfig) routing.Middleware {
 			next(rw, r)
 
 			if _, err := fmt.Fprintf(cfg.Output,
-				"%s %s %d %s",
+				"%s %s %d %s\n",
 				r.Method,
 				r.URL.Path,
 				rw.Status,
