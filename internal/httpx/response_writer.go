@@ -26,7 +26,7 @@ func (rw *responseWriter) WriteHeader(code int) {
 
 func (rw *responseWriter) Write(b []byte) (int, error) {
 	if rw.Status == 0 {
-		rw.Status = http.StatusOK
+		rw.WriteHeader(http.StatusOK)
 	}
 
 	n, err := rw.ResponseWriter.Write(b)

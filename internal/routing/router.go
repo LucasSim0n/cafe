@@ -1,4 +1,6 @@
-package cafe
+package routing
+
+import "net/http"
 
 /*** Definitions ***/
 
@@ -13,10 +15,10 @@ type Router struct {
 type Route struct {
 	path    string
 	method  string
-	handler HandlerFunc
+	handler http.HandlerFunc
 }
 
-/*** Init ***/
+/*** Factory ***/
 
 func NewRouter(prefix string) *Router {
 	return &Router{
@@ -59,19 +61,19 @@ func (r *Router) Use(mw Middleware) {
 
 /*** Basic HTTP Methods ***/
 
-func (r *Router) Get(path string, handler HandlerFunc) {
+func (r *Router) Get(path string, handler http.HandlerFunc) {
 	r.routes = addRoute(r.routes, path, "GET", handler)
 }
 
-func (r *Router) Post(path string, handler HandlerFunc) {
+func (r *Router) Post(path string, handler http.HandlerFunc) {
 	r.routes = addRoute(r.routes, path, "POST", handler)
 }
 
-func (r *Router) Put(path string, handler HandlerFunc) {
+func (r *Router) Put(path string, handler http.HandlerFunc) {
 	r.routes = addRoute(r.routes, path, "PUT", handler)
 }
 
-func (r *Router) Delete(path string, handler HandlerFunc) {
+func (r *Router) Delete(path string, handler http.HandlerFunc) {
 	r.routes = addRoute(r.routes, path, "DELETE", handler)
 }
 
@@ -104,7 +106,7 @@ func (r *Router) compileRoutes() []*Route {
 	return compiledRoutes
 }
 
-func addRoute(routes []*Route, path, method string, handler HandlerFunc) []*Route {
+func addRoute(routes []*Route, path, method string, handler http.HandlerFunc) []*Route {
 	for _, r := range routes {
 		if r.path == path && r.method == method {
 			return routes

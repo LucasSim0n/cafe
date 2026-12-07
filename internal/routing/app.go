@@ -1,4 +1,4 @@
-package cafe
+package routing
 
 import (
 	"fmt"
@@ -14,8 +14,8 @@ type App struct {
 
 /*** Factory ***/
 
-func NewServer() App {
-	return App{
+func NewServer() *App {
+	return &App{
 		Router: NewRouter(""),
 	}
 }

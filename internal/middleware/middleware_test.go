@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/LucasSim0n/cafe"
+	"github.com/LucasSim0n/cafe/internal/routing"
 )
 
 func TestPanicRecoveryMiddleware(t *testing.T) {
-	app := cafe.NewServer()
+	app := routing.NewServer()
 	var info strings.Builder
 	app.Use(Recovery(
 		RecoveryConfig{
@@ -37,7 +37,7 @@ func TestPanicRecoveryMiddleware(t *testing.T) {
 }
 
 func TestLoggerMiddleware(t *testing.T) {
-	app := cafe.NewServer()
+	app := routing.NewServer()
 	var info strings.Builder
 
 	app.Use(Logger(LoggerConfig{Output: &info}))
