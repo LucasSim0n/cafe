@@ -1,12 +1,12 @@
 # Cafe ☕
 
-A minimalist HTTP micro-framework for Go, inspired by *Nest / Express*-style composition with routers and middlewares, but built **entirely on top of `net/http`**.
+A minimalist HTTP micro-framework for Go, inspired by _Nest / Express_-style composition with routers and middlewares, but built **entirely on top of `net/http`**.
 
 Cafe is designed to:
 
-* Keep the core small and easy to understand
-* Avoid external dependencies
-* Compose HTTP applications using **mounted routers**, **middlewares**, and **clear HTTP methods**
+- Keep the core small and easy to understand
+- Avoid external dependencies
+- Compose HTTP applications using **mounted routers**, **middlewares**, and **clear HTTP methods**
 
 ---
 
@@ -18,10 +18,10 @@ Cafe exists to fill that gap.
 
 The goal is to offer:
 
-* A **thin abstraction** over `net/http`, not a replacement
-* Familiar composition patterns (routers + middlewares)
-* A codebase small enough to read and understand in one sitting
-* A learning-friendly framework that shows *how* things work
+- A **thin abstraction** over `net/http`, not a replacement
+- Familiar composition patterns (routers + middlewares)
+- A codebase small enough to read and understand in one sitting
+- A learning-friendly framework that shows _how_ things work
 
 If you enjoy knowing exactly what happens when a request hits your server, Cafe is for you.
 
@@ -29,12 +29,12 @@ If you enjoy knowing exactly what happens when a request hits your server, Cafe 
 
 ## ✨ Features
 
-* ✅ Simple API (`Get`, `Post`, `Put`, `Delete`)
-* 🧩 Nested routers (routers inside routers)
-* 🧠 Chainable middlewares
-* 🔒 Prevents duplicate routes
-* ⚙️ Based on the standard `http.ServeMux`
-* 📦 Zero external dependencies
+- ✅ Simple API (`Get`, `Post`, `Put`, `Delete`)
+- 🧩 Nested routers (routers inside routers)
+- 🧠 Chainable middlewares
+- 🔒 Prevents duplicate routes
+- ⚙️ Based on the standard `http.ServeMux`
+- 📦 Zero external dependencies
 
 ---
 
@@ -180,18 +180,20 @@ mw1 → mw2 → handler
 
 ## 🔧 Internals (brief)
 
-* Uses patterns like:
+- Uses patterns like:
 
   ```
-  METHOD /path/{$}
+  METHOD /path/
   ```
 
   to simulate method-based routing using `ServeMux`
-* Middlewares are applied:
 
-  * Globally at the `App` level
-  * Locally at each `router`
-* Routers are resolved recursively
+- Middlewares are applied:
+
+  - Globally at the `App` level
+  - Locally at each `router`
+
+- Routers are resolved recursively
 
 ---
 
@@ -208,4 +210,3 @@ Contributions are welcome. Keep changes small, focused, and dependency-free.
 ---
 
 Built with ❤️ and `net/http`.
-
